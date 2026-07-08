@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's Your Aura Color?</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+
+.container{
+    width:90%;
+    max-width:500px;
+    background:#ffffff10;
+    backdrop-filter:blur(15px);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,0,0,.3);
+}
+
+h1{
+    margin-top:0;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    margin:20px 0;
+    font-size:18px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:#8b5cf6;
+    color:white;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#7c3aed;
+}
+
+#result{
+    margin-top:30px;
+    display:none;
+}
+
+.circle{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    margin:20px auto;
+    box-shadow:0 0 35px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>✨ What's Your Aura Color?</h1>
+
+<p>Enter your name to reveal your aura.</p>
+
+<input type="text" id="name" placeholder="Enter your name">
+
+<button onclick="showAura()">Reveal My Aura</button>
+
+<div id="result">
+
+<div class="circle" id="circle"></div>
+
+<h2 id="title"></h2>
+
+<p id="desc"></p>
+
+</div>
+
+</div>
+
+<script>
+
+const auras=[
+
+{
+name:"❤️ Red Aura",
+color:"#ff3b30",
+desc:"You are passionate, courageous, energetic and born to lead."
+},
+
+{
+name:"🧡 Orange Aura",
+color:"#ff9500",
+desc:"Creative, adventurous and full of confidence."
+},
+
+{
+name:"💛 Yellow Aura",
+color:"#ffd60a",
+desc:"Optimistic, intelligent and always spreading positive energy."
+},
+
+{
+name:"💚 Green Aura",
+color:"#34c759",
+desc:"Kind-hearted, balanced and deeply connected to others."
+},
+
+{
+name:"💙 Blue Aura",
+color:"#0a84ff",
+desc:"Calm, honest and an excellent communicator."
+},
+
+{
+name:"💜 Purple Aura",
+color:"#af52de",
+desc:"Wise, intuitive and highly imaginative."
+},
+
+{
+name:"🤍 White Aura",
+color:"#ffffff",
+desc:"Pure intentions, peaceful soul and inspiring presence."
+},
+
+{
+name:"🩷 Pink Aura",
+color:"#ff5fa2",
+desc:"Loving, gentle and compassionate."
+},
+
+{
+name:"🖤 Black Aura",
+color:"#333333",
+desc:"Mysterious, determined and incredibly resilient."
+},
+
+{
+name:"🌈 Rainbow Aura",
+color:"linear-gradient(90deg,red,orange,yellow,green,blue,purple)",
+desc:"Extremely rare. You adapt quickly and inspire everyone around you."
+}
+
+];
+
+function hashName(name){
+
+let hash=0;
+
+for(let i=0;i<name.length;i++){
+
+hash=name.charCodeAt(i)+((hash<<5)-hash);
+
+}
+
+return Math.abs(hash);
+
+}
+
+function showAura(){
+
+let name=document.getElementById("name").value.trim();
+
+if(name==""){
+
+alert("Please enter your name.");
+
+return;
+
+}
+
+let index=hashName(name)%auras.length;
+
+let aura=auras[index];
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("title").innerHTML=name+"'s Aura: "+aura.name;
+
+document.getElementById("desc").innerHTML=aura.desc;
+
+let circle=document.getElementById("circle");
+
+circle.style.background=aura.color;
+
+circle.style.boxShadow="0 0 40px "+(aura.color.includes("linear")?"#fff":aura.color);
+
+}
+
+</script>
+
+</body>
+</html>
